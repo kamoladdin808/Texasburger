@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#211B16" />
+    <meta name="description" content="Сочные бургеры и уют классической американской закусочной. Добро пожаловать в Texas Burger." />
+    <script>
+      (function () {
+        try {
+          var language = JSON.parse(localStorage.getItem('texas-language') || '{}').state?.language;
+          if (['en', 'ru', 'uz'].includes(language)) document.documentElement.lang = language;
+          var descriptions = {
+            en: 'Big, bold burgers and classic diner comfort. Welcome to the Texas Burger table.',
+            uz: 'Sersuv burgerlar va klassik Amerika kafesi muhiti. Texas Burger dasturxoniga xush kelibsiz.'
+          };
+          if (descriptions[language]) document.querySelector('meta[name="description"]').content = descriptions[language];
+        } catch (_) {}
+        window.__finishTexasIntro = function () {
+          clearTimeout(window.__texasIntroFallback);
+          var wasOpen = document.documentElement.classList.contains('has-texas-intro');
+          document.documentElement.classList.remove('has-texas-intro', 'is-texas-revealing');
+          document.getElementById('root')?.removeAttribute('inert');
+          window.__skipTexasIntro = window.__finishTexasIntro;
+          if (wasOpen) document.dispatchEvent(new Event('texas-intro-finished'));
+        };
+        window.__openTexasIntro = function () {
+          if (document.documentElement.classList.contains('has-texas-intro')) return;
+          document.documentElement.classList.add('has-texas-intro');
+          window.__texasIntroStart = performance.now();
+          clearTimeout(window.__texasIntroFallback);
+          window.__texasIntroFallback = setTimeout(window.__finishTexasIntro, 5000);
+          document.dispatchEvent(new Event('texas-intro-started'));
+        };
+        window.__skipTexasIntro = window.__finishTexasIntro;
+        window.__openTexasIntro();
+      })();
+    </script>
+    <style>
+      #texas-intro { display: none; }
+      .has-texas-intro #texas-intro { display: block; }
+      .intro-translation { display: none; }
+      html[lang="en"] .intro-translation[lang="en"], html[lang="ru"] .intro-translation[lang="ru"], html[lang="uz"] .intro-translation[lang="uz"] { display: inline; }
+    </style>
+    <link rel="stylesheet" href="/fonts/fonts.css" />
+    <link rel="stylesheet" href="/fonts/display.css" />
+    <link rel="stylesheet" href="/src/preloader.css" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Texas Burger</title>
+  </head>
+  <body>
+    <div id="texas-intro">
+      <div class="intro-panel intro-panel-top" aria-hidden="true"></div>
+      <div class="intro-panel intro-panel-bottom" aria-hidden="true"></div>
+      <div class="intro-content">
+        <div class="intro-topline">
+          <span class="intro-location" aria-hidden="true"><b>★</b> <span class="intro-translation" lang="en">URGENCH · UZBEKISTAN</span><span class="intro-translation" lang="ru">УРГЕНЧ · УЗБЕКИСТАН</span><span class="intro-translation" lang="uz">URGANCH · O‘ZBEKISTON</span></span>
+          <button id="texas-intro-skip" type="button" onclick="window.__skipTexasIntro && window.__skipTexasIntro()"><span class="intro-translation" lang="en">Skip</span><span class="intro-translation" lang="ru">Пропустить</span><span class="intro-translation" lang="uz">O‘tkazib yuborish</span> <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="intro-center">
+          <div class="intro-seal" aria-hidden="true">
+            <svg class="intro-seal-ring" viewBox="0 0 420 420">
+              <defs>
+                <path id="intro-arc-top" d="M 48,210 A 162,162 0 0 1 372,210" />
+                <path id="intro-arc-bottom" d="M 36,214 A 174,174 0 0 0 384,214" />
+              </defs>
+              <circle cx="210" cy="210" r="202" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <circle cx="210" cy="210" r="195" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2 5" />
+              <circle cx="210" cy="210" r="149" fill="none" stroke="currentColor" stroke-width="1.5" />
+              <text class="intro-translation" lang="en"><textPath href="#intro-arc-top" startOffset="50%" text-anchor="middle" textLength="292">TEXAS BURGER · URGENCH</textPath></text>
+              <text class="intro-translation" lang="ru"><textPath href="#intro-arc-top" startOffset="50%" text-anchor="middle" textLength="292">TEXAS BURGER · УРГЕНЧ</textPath></text>
+              <text class="intro-translation" lang="uz"><textPath href="#intro-arc-top" startOffset="50%" text-anchor="middle" textLength="292">TEXAS BURGER · URGANCH</textPath></text>
+              <text class="intro-translation" lang="en"><textPath href="#intro-arc-bottom" startOffset="50%" text-anchor="middle" textLength="281">TEXAS BURGER · URGENCH</textPath></text>
+              <text class="intro-translation" lang="ru"><textPath href="#intro-arc-bottom" startOffset="50%" text-anchor="middle" textLength="281">TEXAS BURGER · УРГЕНЧ</textPath></text>
+              <text class="intro-translation" lang="uz"><textPath href="#intro-arc-bottom" startOffset="50%" text-anchor="middle" textLength="281">TEXAS BURGER · URGANCH</textPath></text>
+              <path d="M20 207l3-7 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5z M397 207l3-7 3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5z" fill="currentColor" />
+            </svg>
+            <svg class="intro-burger" viewBox="0 0 360 270" fill="none" stroke="#a52b20" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <g class="intro-burger-bottom">
+                <path d="M45 215 Q54 252 94 256 Q177 268 269 253 Q302 247 315 215 Z" fill="#d58a32" />
+                <path d="M72 235 Q164 251 284 231" stroke="#f2e5ca" stroke-width="3" />
+              </g>
+              <g class="intro-burger-patty">
+                <path d="M41 189 Q57 178 79 185 L284 179 Q316 178 323 197 Q317 217 294 221 Q271 232 250 223 Q232 232 211 225 Q190 233 166 226 Q138 233 117 224 Q93 229 75 220 Q51 221 40 205 Z" fill="#a52b20" />
+                <path d="M60 199l15 7m12-12 17 9m10-9 16 9m12-7 15 8m12-9 17 8m13-8 14 7m14-8 16 7m12-9 15 7m13-12 11 6" stroke="#e9d9b7" stroke-width="2.5" />
+                <path d="M61 180l58 30 42-23 56 29 38-28 48-7-12-17-215 1z" fill="#d58a32" />
+              </g>
+              <g class="intro-burger-lettuce">
+                <path d="M38 160 Q48 145 66 151 Q81 140 101 152 Q118 139 136 150 Q157 141 178 151 Q199 140 218 151 Q236 139 254 150 Q275 140 295 151 Q317 146 325 160 Q319 176 303 178 Q285 190 264 179 Q247 188 228 178 Q209 191 188 179 Q166 189 149 179 Q127 189 108 178 Q87 188 68 179 Q47 181 38 169 Z" fill="#e9d9b7" />
+                <path d="M57 163 Q72 170 86 161 T115 161 T145 161 T175 161 T205 161 T235 161 T265 161 T295 161" stroke-width="3" />
+              </g>
+              <g class="intro-burger-top">
+                <path d="M41 143 Q48 93 86 57 Q120 23 178 20 Q242 18 282 57 Q314 86 321 140 Q288 156 181 155 Q82 157 41 143 Z" fill="#d58a32" />
+                <path d="M54 135 Q151 149 306 135" stroke="#f2e5ca" stroke-width="3" />
+                <path d="M88 88 Q116 46 169 38" stroke="#f2e5ca" stroke-width="3" />
+                <g stroke="#f2e5ca" stroke-width="4">
+                  <path d="m116 79 5-6m20-12 6-3m19 24 5-6m17-22 6-3m14 27 5-6m19-11 6-2m12 24 4-6m-111 19 5-5m42 0 4-6m30 15 5-5" />
+                </g>
+              </g>
+            </svg>
+          </div>
+          <div class="intro-wordmark" aria-hidden="true">TEXAS <span>BURGER</span></div>
+          <div class="intro-progress">
+            <div class="intro-progress-label"><span id="texas-intro-status" role="status"><span class="intro-translation" lang="en">Loading Texas Burger</span><span class="intro-translation" lang="ru">Загрузка Texas Burger</span><span class="intro-translation" lang="uz">Texas Burger yuklanmoqda</span></span><span aria-hidden="true">★</span></div>
+            <div class="intro-track" aria-hidden="true"><i></i></div>
+          </div>
+        </div>
+        <div class="intro-bottomline" aria-hidden="true"><span>TEXAS BURGER</span><span><span class="intro-translation" lang="en">URGENCH</span><span class="intro-translation" lang="ru">УРГЕНЧ</span><span class="intro-translation" lang="uz">URGANCH</span></span></div>
+      </div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
