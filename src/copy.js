@@ -1,560 +1,267 @@
+// Interface copy. Index order matches languages: [en, ru, uz].
 export const copy = {
-  "home": [
-    "Home",
-    "Главная",
-    "Bosh sahifa"
-  ],
-  "menu": [
-    "Menu",
-    "Меню",
-    "Menyu"
-  ],
-  "about": [
-    "About",
-    "О нас",
-    "Biz haqimizda"
-  ],
-  "contact": [
-    "Contact",
-    "Контакты",
-    "Aloqa"
-  ],
-  "cart": [
-    "Cart",
-    "Корзина",
-    "Savat"
-  ],
-  "eyebrow": [
-    "URGENCH, UZBEKISTAN",
-    "УРГЕНЧ, УЗБЕКИСТАН",
-    "URGANCH, O‘ZBEKISTON"
-  ],
-  "hero1": [
-    "REAL TEXAS.",
-    "НАСТОЯЩИЕ",
-    "TEXAS USLUBI."
-  ],
-  "hero2": [
-    "REAL BURGERS.",
-    "БУРГЕРЫ ТЕХАСА.",
-    "MAZALI BURGERLAR."
-  ],
+  "heroLine": ["Burger joint at 42 Pakhlavon Makhmud. Your patty hits the grill after you order.", "Бургерная на Пахлавана Махмуда, 42. Котлету кладём на гриль, когда вы заказали.", "Pahlavon Mahmud, 42 dagi burgerxona. Kotletni buyurtmangizdan keyin grilga qo‘yamiz."],
+  "deliveryHome": ["We deliver to your door", "Доставим домой", "Uyingizga yetkazamiz"],
+  "deliveryWord": ["Delivery", "Доставка", "Yetkazamiz"],
+  "deliveryFly": ["Off the grill and into the sky.", "Сняли с гриля и сразу взлетели.", "Grildan oldik va darhol uchdik."],
+  "deliveryJam": ["The traffic stays below", "Пробки остались внизу", "Tirbandlik pastda qoldi"],
+  "deliveryHover": ["Found your house", "Нашли ваш дом", "Uyingizni topdik"],
+  "deliveryDrop": ["Lowering it to the door", "Спускаем прямо к двери", "Eshik oldiga tushiramiz"],
+  "deliveryWhere": ["Where should we bring it?", "Куда привезти?", "Qayerga olib boraylik?"],
+  "layer_bun": ["Soft bun", "Мягкая булочка", "Yumshoq bulochka"],
+  "layer_bun_text": ["Topped with sesame.", "Сверху кунжут.", "Ustida kunjut."],
+  "layer_veg": ["Tomato, pickles, onion", "Помидор, огурцы, лук", "Pomidor, bodring, piyoz"],
+  "layer_veg_text": ["The tomato is fresh, the cucumbers are pickled.", "Помидор свежий, огурцы маринованные.", "Pomidor yangi, bodring marinadlangan."],
+  "layer_cheese": ["Melted cheese", "Плавленый сыр", "Eritilgan pishloq"],
+  "layer_cheese_text": ["It goes on the hot patty.", "Кладём на горячую котлету.", "Issiq kotlet ustiga qo‘yamiz."],
+  "grillText": ["The beef patty hits the grill after you order.", "Говяжья котлета отправляется на гриль после вашего заказа.", "Mol go‘shtli kotlet buyurtmangizdan keyin grilga qo‘yiladi."],
+  "layer_greens": ["Lettuce and sauce", "Салат и соус", "Salat va sous"],
+  "layer_greens_text": ["The sauce is our own.", "Соус у нас фирменный.", "Sousimiz o‘zimizniki."],
+  "grillWord": ["Sizzling", "Жарим", "Grilda"],
+  "howMany": ["How many patties?", "Сколько котлет?", "Nechta kotlet?"],
+  "grams": ["{n} g", "{n} г", "{n} g"],
+  "finaleWord": ["One is not enough", "Одного мало", "Bittasi kam"],
+  "menuWord": ["{count} on the menu", "{count} в меню", "Menyuda {count}"],
+  "boardTitle": ["Full menu: {count}", "Всё меню: {count}", "Butun menyu: {count}"],
+  "fromPrice": ["from {price}", "от {price}", "{price}dan"],
+  "dealTitle": ["Double cheeseburger, fries and a Coke", "Двойной чизбургер, фри и кола", "Qo‘sh chizburger, fri va kola"],
+  "dealAction": ["Get the combo", "Взять комбо", "Komboni olish"],
+  "visitTitle": ["42 Pakhlavon Makhmud", "Пахлавана Махмуда, 42", "Pahlavon Mahmud, 42"],
+  "home": ["Home", "Главная", "Bosh sahifa"],
+  "menu": ["Menu", "Меню", "Menyu"],
+  "about": ["About", "О нас", "Biz haqimizda"],
+  "contact": ["Contact", "Контакты", "Aloqa"],
+  "cart": ["Cart", "Корзина", "Savat"],
   "heroText": [
-    "Big, bold burgers and classic diner comfort. Welcome to the Texas Burger table.",
-    "Сочные бургеры и уют классической американской закусочной. Добро пожаловать в Texas Burger.",
-    "Sersuv burgerlar va klassik Amerika kafesi muhiti. Texas Burger dasturxoniga xush kelibsiz."
+    "Flame-grilled burgers, hot dogs, lavash, wok and waffles. Freshly made every day in Urgench from 11:00 till midnight.",
+    "Бургеры на гриле, хот-доги, лаваш, вок и вафли. Готовим каждый день в Ургенче с 11:00 до полуночи.",
+    "Grilda pishirilgan burgerlar, xot-doglar, lavash, wok va vaflilar. Urganchda har kuni 11:00 dan yarim tungacha tayyorlaymiz."
   ],
-  "explore": [
-    "Explore Menu",
-    "Открыть меню",
-    "Menyuni ko‘rish"
-  ],
-  "storyLink": [
-    "Discover Our Story",
-    "Наша история",
-    "Biz haqimizda"
-  ],
-  "popular": [
-    "Popular Burgers",
-    "Популярные бургеры",
-    "Mashhur burgerlar"
-  ],
-  "popularLabel": [
-    "THE HOUSE FAVORITES",
-    "ЛЮБИМЫЕ БЛЮДА",
-    "MEHMONLAR SEVGAN TAOMLAR"
-  ],
-  "allMenu": [
-    "View full menu",
-    "Полное меню",
-    "To‘liq menyu"
-  ],
-  "add": [
-    "Add to cart",
-    "В корзину",
-    "Savatga"
-  ],
-  "added": [
-    "Added to cart",
-    "Добавлено в корзину",
-    "Savatga qo‘shildi"
-  ],
-  "hit": [
-    "HIT",
-    "ХИТ",
-    "XIT"
-  ],
-  "new": [
-    "NEW",
-    "НОВИНКА",
-    "YANGI"
-  ],
-  "available": [
-    "Available",
-    "В наличии",
-    "Mavjud"
-  ],
-  "unavailable": [
-    "Unavailable",
-    "Нет в наличии",
-    "Mavjud emas"
-  ],
-  "storyLabel": [
-    "OUR STORY",
-    "НАША ИСТОРИЯ",
-    "BIZNING HIKOYAMIZ"
-  ],
-  "storyTitle": [
-    "A diner spirit, Texas style.",
-    "Дух дайнера в техасском стиле.",
-    "Texas uslubidagi dayner ruhi."
-  ],
+  "explore": ["Explore Menu", "Открыть меню", "Menyuni ko‘rish"],
+  "add": ["Add to cart", "В корзину", "Savatga"],
+  "added": ["Added to cart", "Добавлено в корзину", "Savatga qo‘shildi"],
+  "hit": ["HIT", "ХИТ", "XIT"],
+  "new": ["NEW", "НОВИНКА", "YANGI"],
+  "cartBlocked": ["Remove what is unavailable to place the order.", "Уберите то, чего нет в наличии, чтобы оформить заказ.", "Buyurtma berish uchun mavjud bo‘lmagan taomlarni olib tashlang."],
+  "brokenTitle": ["Something went wrong", "Что-то сломалось", "Nimadir buzildi"],
+  "reload": ["Reload", "Обновить страницу", "Sahifani yangilash"],
+  "unavailable": ["Unavailable", "Нет в наличии", "Mavjud emas"],
   "storyText": [
-    "Texas Burger brings the spirit of an American roadside diner to the table. This demo introduces a bold, food-first brand experience inspired by classic diner design.",
-    "Texas Burger передаёт атмосферу американского придорожного дайнера. Этот демопроект знакомит с ярким брендом, вдохновлённым классическим дизайном дайнеров.",
-    "Texas Burger Amerika yo‘l bo‘yidagi dayner ruhini dasturxonga olib keladi. Ushbu demo klassik dayner dizaynidan ilhomlangan."
+    "Texas Burger is a burger joint at 42 Pakhlavon Makhmud St. We grill beef patties to order, fry chicken in a crisp coating, wrap lavash and shawarma, cook udon wok and finish with waffles and mojito.",
+    "Texas Burger — бургерная на улице Пахлавана Махмуда, 42 в Ургенче. Котлеты для бургеров жарим на гриле под заказ, курицу — в хрустящей панировке, готовим лаваш и шаурму, вок с лапшой удон, вафли и махито.",
+    "Texas Burger — Urganchdagi Pahlavon Mahmud ko‘chasi, 42 manzilidagi burgerxona. Burger kotletlarini buyurtma asosida grilda pishiramiz, tovuqni qarsildoq panirovkada qovuramiz, lavash, shaurma, udonli wok, vafli va maxito tayyorlaymiz."
   ],
-  "offerLabel": [
-    "DEMO SPECIAL",
-    "ДЕМО-ПРЕДЛОЖЕНИЕ",
-    "DEMO TAKLIF"
-  ],
-  "offerTitle": [
-    "Burger + fries.",
-    "Бургер + фри.",
-    "Burger + fri."
-  ],
-  "offerText": [
-    "A classic diner pairing from our sample combo menu.",
-    "Классическая пара из нашего демо-меню комбо.",
-    "Demo kombo menyusidagi klassik juftlik."
-  ],
-  "offerAction": [
-    "Explore combos",
-    "Смотреть комбо",
-    "Kombolarni ko‘rish"
-  ],
-  "galleryLabel": [
-    "FOOD GALLERY",
-    "ФОТОГАЛЕРЕЯ",
-    "FOTOGALEREYA"
-  ],
-  "galleryTitle": [
-    "A closer look",
-    "Крупным планом",
-    "Yaqindan"
-  ],
-  "contactLabel": [
-    "FIND US",
-    "КАК НАС НАЙТИ",
-    "BIZNI TOPING"
-  ],
-  "contactTitle": [
-    "Come on over.",
-    "Загляните к нам.",
-    "Bizga tashrif buyuring."
+  "aboutText": [
+    "We work every day from 11:00 to 00:00. Drop by the dining room, take your order to go or call us about delivery.",
+    "Работаем каждый день с 11:00 до 00:00. Заходите в зал, забирайте заказ с собой или уточняйте доставку по телефону.",
+    "Har kuni 11:00 dan 00:00 gacha ishlaymiz. Zalga keling, buyurtmani o‘zingiz bilan olib keting yoki yetkazib berish haqida telefon orqali so‘rang."
   ],
   "contactText": [
-    "Visit details will be added when the restaurant’s information is confirmed.",
-    "Информация для посещения появится после подтверждения данных ресторана.",
-    "Restoran ma’lumotlari tasdiqlangach, tashrif tafsilotlari qo‘shiladi."
-  ],
-  "menuLabel": [
-    "THE DINER MENU",
-    "МЕНЮ ЗАКУСОЧНОЙ",
-    "KAFE MENYUSI"
-  ],
-  "menuTitle": [
-    "OUR MENU",
-    "НАШЕ МЕНЮ",
-    "MENYUMIZ"
+    "Urgench, 42 Pakhlavon Makhmud St. Open every day from 11:00 to 00:00. Call us to place an order.",
+    "Ургенч, ул. Пахлавана Махмуда, 42. Работаем ежедневно с 11:00 до 00:00. Чтобы оформить заказ, позвоните нам.",
+    "Urganch, Pahlavon Mahmud ko‘chasi, 42. Har kuni 11:00 dan 00:00 gacha ochiq. Buyurtma berish uchun qo‘ng‘iroq qiling."
   ],
   "menuSub": [
-    "Browse burgers, combos and diner favorites.",
-    "Выберите бургеры, комбо и другие блюда.",
-    "Burgerlar, kombolar va boshqa taomlarni tanlang."
+    "Burgers, hot dogs, lavash, sandwiches, sides, snacks, wok, waffles and drinks.",
+    "Бургеры, хот-доги, лаваш, сэндвичи, гарниры, закуски, вок, вафли и напитки.",
+    "Burgerlar, xot-doglar, lavash, sendvichlar, garnirlar, gazaklar, wok, vaflilar va ichimliklar."
   ],
-  "search": [
-    "Search menu items",
-    "Поиск по меню",
-    "Menyudan qidirish"
-  ],
-  "all": [
-    "All",
-    "Все",
-    "Barchasi"
-  ],
-  "burgers": [
-    "Burgers",
-    "Бургеры",
-    "Burgerlar"
-  ],
-  "combos": [
-    "Combos",
-    "Комбо",
-    "Kombolar"
-  ],
-  "snacks": [
-    "Snacks",
-    "Закуски",
-    "Gazaklar"
-  ],
-  "drinks": [
-    "Drinks",
-    "Напитки",
-    "Ichimliklar"
-  ],
-  "desserts": [
-    "Desserts",
-    "Десерты",
-    "Shirinliklar"
-  ],
-  "noResults": [
-    "No items found",
-    "Ничего не найдено",
-    "Hech narsa topilmadi"
-  ],
-  "noResultsText": [
-    "Try another search or category.",
-    "Попробуйте другой запрос или категорию.",
-    "Boshqa so‘z yoki turkumni sinab ko‘ring."
-  ],
-  "reset": [
-    "Reset filters",
-    "Сбросить фильтры",
-    "Filtrlarni tozalash"
-  ],
-  "quantity": [
-    "Quantity",
-    "Количество",
-    "Miqdor"
-  ],
-  "extras": [
-    "Optional extras",
-    "Добавки",
-    "Qo‘shimchalar"
-  ],
-  "close": [
-    "Close",
-    "Закрыть",
-    "Yopish"
-  ],
-  "remove": [
-    "Remove",
-    "Удалить",
-    "O‘chirish"
-  ],
-  "clear": [
-    "Clear cart",
-    "Очистить корзину",
-    "Savatni tozalash"
-  ],
-  "total": [
-    "Total",
-    "Итого",
-    "Jami"
-  ],
-  "checkout": [
-    "Demo checkout",
-    "Демо-оформление",
-    "Demo rasmiylashtirish"
-  ],
-  "checkoutText": [
-    "This is a frontend demo. No payment or order will be submitted.",
-    "Это демоверсия. Оплата и отправка заказа не выполняются.",
-    "Bu demo. To‘lov yoki buyurtma yuborilmaydi."
-  ],
-  "empty": [
-    "Your cart is empty",
-    "Корзина пуста",
-    "Savatingiz bo‘sh"
-  ],
-  "emptyText": [
-    "Explore the menu and add something you like.",
-    "Откройте меню и добавьте понравившееся блюдо.",
-    "Menyudan yoqqan taomni qo‘shing."
-  ],
-  "continue": [
-    "Continue shopping",
-    "Продолжить покупки",
-    "Xaridni davom ettirish"
-  ],
-  "aboutLabel": [
-    "THE TEXAS BURGER STORY",
-    "ИСТОРИЯ TEXAS BURGER",
-    "TEXAS BURGER HIKOYASI"
-  ],
-  "aboutTitle": [
-    "Diner roots. Texas spirit.",
-    "Атмосфера дайнера. Дух Техаса.",
-    "Dayner ruhi. Texas uslubi."
-  ],
-  "values": [
-    "What we value",
-    "Наши ценности",
-    "Qadriyatlarimiz"
-  ],
-  "value1": [
-    "Bold flavor",
-    "Яркий вкус",
-    "Boy ta’m"
-  ],
+  "search": ["Search menu items", "Поиск по меню", "Menyudan qidirish"],
+  "burgers": ["Burgers", "Бургеры", "Burgerlar"],
+  "hotdogs": ["Hot dogs", "Хот-доги", "Xot-doglar"],
+  "lavash": ["Lavash & shawarma", "Лаваш и шаурма", "Lavash va shaurma"],
+  "sandwiches": ["Sandwiches", "Сэндвичи", "Sendvichlar"],
+  "sides": ["Sides", "Гарниры", "Garnirlar"],
+  "snacks": ["Snacks", "Закуски", "Gazaklar"],
+  "wok": ["Wok & pasta", "Вок и паста", "Wok va makaron"],
+  "waffles": ["Waffles", "Вафли", "Vaflilar"],
+  "drinks": ["Drinks", "Напитки", "Ichimliklar"],
+  "noResults": ["No items found", "Ничего не найдено", "Hech narsa topilmadi"],
+  "noResultsText": ["Try another search or category.", "Попробуйте другой запрос или категорию.", "Boshqa so‘z yoki turkumni sinab ko‘ring."],
+  "reset": ["Reset filters", "Сбросить фильтры", "Filtrlarni tozalash"],
+  "quantity": ["Quantity", "Количество", "Miqdor"],
+  "extras": ["Optional extras", "Добавки", "Qo‘shimchalar"],
+  "close": ["Close", "Закрыть", "Yopish"],
+  "remove": ["Remove", "Удалить", "O‘chirish"],
+  "clear": ["Clear cart", "Очистить корзину", "Savatni tozalash"],
+  "total": ["Total", "Итого", "Jami"],
+  "checkout": ["Checkout", "Оформить заказ", "Buyurtma berish"],
+  "empty": ["Your cart is empty", "Корзина пуста", "Savatingiz bo‘sh"],
+  "emptyText": ["Explore the menu and add something you like.", "Откройте меню и добавьте понравившееся блюдо.", "Menyudan yoqqan taomni qo‘shing."],
+  "continue": ["Continue shopping", "Продолжить покупки", "Xaridni davom ettirish"],
+  "aboutTitle": ["Grilled after you order", "Жарим после заказа", "Buyurtmadan keyin pishiramiz"],
+  "values": ["How the kitchen works", "Как устроена кухня", "Oshxonamiz qanday ishlaydi"],
+  "value1": ["Cooked to order", "Готовим на заказ", "Buyurtmaga tayyorlaymiz"],
   "value1Text": [
-    "Classic burger combinations with a generous, satisfying feel.",
-    "Классические сочетания с насыщенным вкусом.",
-    "To‘yimli, mazali klassik burger uyg‘unliklari."
+    "Beef patties are grilled and chicken is breaded only after you order — nothing sits under a lamp.",
+    "Говяжьи котлеты жарим на гриле, а курицу панируем только после вашего заказа. Ничего не лежит под лампой.",
+    "Mol go‘shti kotletlarini grilda pishiramiz, tovuqni esa buyurtmangizdan keyin panirovkaga botiramiz — hech narsa kutib turmaydi."
   ],
-  "value2": [
-    "Diner atmosphere",
-    "Атмосфера дайнера",
-    "Dayner muhiti"
-  ],
+  "value2": ["From 11 till midnight", "С 11 до полуночи", "11 dan yarim tungacha"],
   "value2Text": [
-    "Warm colors, familiar details and a welcoming table.",
-    "Тёплые цвета, знакомые детали и гостеприимный стол.",
-    "Iliq ranglar, tanish detallar va mehmondo‘st dasturxon."
+    "The kitchen is open daily from 11:00 to 00:00 — for lunch, a late dinner or a weekend get-together.",
+    "Кухня работает ежедневно с 11:00 до 00:00 — для обеда, позднего ужина или встречи с друзьями.",
+    "Oshxona har kuni 11:00 dan 00:00 gacha ochiq — tushlik, kechki ovqat yoki do‘stlar davrasi uchun."
   ],
-  "value3": [
-    "Good company",
-    "Хорошая компания",
-    "Yaxshi davra"
-  ],
+  "value3": ["For the whole table", "На всю компанию", "Butun davra uchun"],
   "value3Text": [
-    "Food made to enjoy together, one table at a time.",
-    "Еда, которой приятно делиться за одним столом.",
-    "Bir dasturxon atrofida birga bahramand bo‘ladigan taomlar."
+    "Burgers, hot dogs, wok, wings, waffles and mojito — everyone at the table will find something of their own.",
+    "Бургеры, хот-доги, вок, крылышки, вафли и махито — за столом каждому найдётся что-то своё.",
+    "Burgerlar, xot-doglar, wok, qanotchalar, vaflilar va maxito — dasturxonda har kim o‘ziga mosini topadi."
   ],
-  "contactPage": [
-    "CONTACT US",
-    "КОНТАКТЫ",
-    "ALOQA"
+  "address": ["Address", "Адрес", "Manzil"],
+  "phone": ["Phone", "Телефон", "Telefon"],
+  "hours": ["Opening hours", "Часы работы", "Ish vaqti"],
+  "urgenchTime": ["Time in Urgench", "Сейчас в Ургенче", "Urganchda hozir"],
+  "openNow": ["We are open until midnight", "Мы открыты до полуночи", "Yarim tungacha ochiqmiz"],
+  "closedNow": ["Closed now, open again at 11:00", "Сейчас закрыто, откроемся в 11:00", "Hozir yopiq, 11:00 da ochamiz"],
+  "flipPatty": ["Flip the patty", "Перевернуть котлету", "Kotletni ag‘darish"],
+  "orderByPhone": ["Order by phone", "Заказать по телефону", "Telefon orqali buyurtma"],
+  "call": ["Call", "Позвонить", "Qo‘ng‘iroq qilish"],
+  "mapTitle": ["Texas Burger on the map", "Texas Burger на карте", "Texas Burger xaritada"],
+  "openInMaps": ["Open in Yandex Maps", "Открыть в Яндекс Картах", "Yandex Xaritalarda ochish"],
+  "buildRoute": ["Get directions", "Построить маршрут", "Yo‘nalish olish"],
+  "ratingText": [
+    "{rating} out of 5 · {count} ratings on Yandex Maps",
+    "{rating} из 5 · {count} оценок на Яндекс Картах",
+    "Yandex Xaritalarda 5 dan {rating} · {count} ta baho"
   ],
-  "contactSub": [
-    "Restaurant details",
-    "Информация о ресторане",
-    "Restoran ma’lumotlari"
+  "copyright": ["Texas Burger. Urgench.", "Texas Burger. Ургенч.", "Texas Burger. Urganch."],
+  "navigation": ["Navigation", "Навигация", "Navigatsiya"],
+  "previous": ["Previous", "Назад", "Oldingi"],
+  "next": ["Next", "Далее", "Keyingi"],
+  "featured": ["Featured dishes", "Избранные блюда", "Tanlangan taomlar"],
+  "viewDetails": ["View details", "Подробнее", "Batafsil"],
+  "menuLanguage": ["Choose a language", "Выберите язык", "Tilni tanlang"],
+  "photoDetails": ["Photo and details", "Фото и состав", "Rasm va tarkib"],
+  "menuOpen": ["Take apart", "Разобрать", "Ichini ko‘rish"],
+  "menuClose": ["Put together", "Собрать обратно", "Yig‘ish"],
+  "menuDetails": ["Details", "Подробнее", "Tafsilotlar"],
+  "untilTime": ["Until {time}", "До {time}", "{time} gacha"],
+  "inCartShort": ["{count} in cart", "{count} в корзине", "{count} savatda"],
+  "inCartMany": ["{count} pcs in cart", "{count} шт. в корзине", "{count} dona savatda"],
+  "decreaseQuantity": ["Decrease quantity", "Уменьшить количество", "Miqdorni kamaytirish"],
+  "increaseQuantity": ["Increase quantity", "Увеличить количество", "Miqdorni oshirish"],
+  "clearOrder": ["Clear order", "Очистить заказ", "Buyurtmani tozalash"],
+  "checkoutCart": ["Checkout", "Оформить заказ", "Buyurtma berish"],
+  "cartCleared": ["Cart cleared", "Корзина очищена", "Savat tozalandi"],
+  "addedDish": ["Added to cart: {name}", "Добавлено в корзину: {name}", "Savatga qo‘shildi: {name}"],
+  "share": ["Share dish", "Поделиться блюдом", "Taomni ulashish"],
+  "linkCopied": ["Link copied", "Ссылка скопирована", "Havola nusxalandi"],
+  "copyFailed": ["Could not copy the link", "Не удалось скопировать ссылку", "Havolani nusxalab bo‘lmadi"],
+  "language": ["Language", "Язык", "Til"],
+  "footerNavigation": ["Footer navigation", "Навигация в подвале", "Sahifa pastidagi navigatsiya"],
+  "altAbout": ["Double cheeseburger", "Чизбургер Двойной", "Qo‘sh chizburger"],
+  "altCombo": ["Double cheeseburger, French fries and a glass bottle of Coca-Cola", "Чизбургер Двойной, картофель фри и стеклянная бутылка Coca-Cola", "Qo‘sh chizburger, kartoshka fri va shisha idishdagi Coca-Cola"],
+  "cartMeta": ["Review the items in your Texas Burger cart.", "Проверьте блюда в корзине Texas Burger.", "Texas Burger savatidagi taomlarni tekshiring."],
+  "notFound": ["Page not found", "Страница не найдена", "Sahifa topilmadi"],
+  "notFoundText": ["This page could not be found.", "Эта страница не найдена.", "Bu sahifa topilmadi."],
+  "categoryInCart": ["{category}, {count} in cart", "{category}, в корзине: {count}", "{category}, savatda: {count}"],
+  "builderTitle": ["Build your own Texas", "Собери свой Texas", "O‘z Texasingizni yig‘ing"],
+  "builderStart": ["Start building", "Собрать", "Yig‘ishni boshlash"],
+  "builderHeat": ["heat: {heat}", "острота: {heat}", "achchiqlik: {heat}"],
+  "builderKind": ["What are we building?", "Что собираем?", "Nimani yig‘amiz?"],
+  "included": ["Included", "Включено", "Kiritilgan"],
+  "finderTitle": ["Find by mood & budget", "Подбор по настроению и бюджету", "Kayfiyat va byudjet bo‘yicha tanlash"],
+  "finderSearch": ["Name of a dish", "Название блюда", "Taom nomi"],
+  "moodLabel": ["Mood", "Настроение", "Kayfiyat"],
+  "budgetLabel": ["Budget", "Бюджет", "Byudjet"],
+  "anyMood": ["Any mood", "Любое настроение", "Har qanday kayfiyat"],
+  "anyBudget": ["Any budget", "Любой бюджет", "Har qanday byudjet"],
+  "foundCount": ["{count} dishes match", "Подходит блюд: {count}", "Mos taomlar: {count}"],
+  "finderResults": ["Matched dishes", "Подходящие блюда", "Mos taomlar"],
+  "dropOfWeek": ["Drop of the week", "Комбо недели", "Hafta dropi"],
+  "dropEndsIn": ["Drop ends in", "До конца акции", "Drop tugashiga"],
+  "dropTimeLabel": [
+    "{days} d {hours} h {minutes} m {seconds} s left",
+    "Осталось {days} д. {hours} ч. {minutes} мин. {seconds} с.",
+    "Qolgan vaqt: {days} kun {hours} soat {minutes} daq. {seconds} son."
   ],
-  "address": [
-    "Address",
-    "Адрес",
-    "Manzil"
+  "daysShort": ["days", "дн.", "kun"],
+  "hoursShort": ["hrs", "ч.", "soat"],
+  "minutesShort": ["min", "мин.", "daq."],
+  "secondsShort": ["sec", "сек.", "son."],
+  "saveAmount": ["Save {amount}", "Выгода {amount}", "Tejamkorlik {amount}"],
+  "grabDrop": ["Get the drop", "Взять комбо", "Dropni olish"],
+  "stockLeft": ["{left} of {total} left", "Осталось {left} из {total}", "{total} tadan {left} tasi qoldi"],
+  "dropEnded": ["This week's drop has ended", "Комбо недели закончилось", "Hafta dropi yakunlandi"],
+  "dropEndedText": [
+    "A new drop lands next week. In the meantime, the full menu is still open.",
+    "Следующее комбо появится на новой неделе. А пока всё меню в вашем распоряжении.",
+    "Keyingi drop yangi haftada chiqadi. Hozircha to‘liq menyu siz uchun ochiq."
   ],
-  "phone": [
-    "Phone",
-    "Телефон",
-    "Telefon"
+  "dropSoldOut": ["Sold out", "Комбо закончилось", "Drop tugadi"],
+  "dropSoldOutText": ["All portions of this drop are gone.", "Все порции разобрали.", "Bu dropning barcha porsiyalari tugadi."],
+
+  // Checkout and order flow
+  "checkoutTitle": ["Place your order", "Оформление заказа", "Buyurtmani rasmiylashtirish"],
+  "checkoutIntro": [
+    "Fill in the order, then call the restaurant to place it.",
+    "Соберите заказ, а затем позвоните в ресторан, чтобы его передать.",
+    "Buyurtmani to‘ldiring, keyin uni berish uchun restoranga qo‘ng‘iroq qiling."
   ],
-  "hours": [
-    "Opening hours",
-    "Часы работы",
-    "Ish vaqti"
+  "checkoutName": ["Your name", "Ваше имя", "Ismingiz"],
+  "checkoutNamePlaceholder": ["How should we address you?", "Как к вам обращаться", "Sizga qanday murojaat qilaylik?"],
+  "checkoutPhone": ["Phone number", "Телефон", "Telefon raqami"],
+  "checkoutPhonePlaceholder": ["+998 90 123 45 67", "+998 90 123 45 67", "+998 90 123 45 67"],
+  "checkoutMethod": ["How to receive", "Способ получения", "Qabul qilish usuli"],
+  "delivery": ["Delivery", "Доставка", "Yetkazib berish"],
+  "pickup": ["Pickup", "Самовывоз", "O‘zingiz olib ketish"],
+  "deliveryAddress": ["Delivery address", "Адрес доставки", "Yetkazib berish manzili"],
+  "deliveryAddressPlaceholder": ["Street, house, apartment, landmark", "Улица, дом, квартира, ориентир", "Ko‘cha, uy, xonadon, mo‘ljal"],
+  "orderComment": ["Order note", "Комментарий к заказу", "Buyurtmaga izoh"],
+  "orderCommentPlaceholder": ["E.g. no onion, call on arrival", "Например: без лука, позвонить у подъезда", "Masalan: piyozsiz, kelganda qo‘ng‘iroq qiling"],
+  "optional": ["optional", "необязательно", "majburiy emas"],
+  "payment": ["Payment", "Оплата", "To‘lov"],
+  "paymentCash": ["Cash", "Наличными", "Naqd pul"],
+  "paymentCard": ["Card to the courier or at the till", "Картой курьеру или на кассе", "Kuryerga yoki kassada karta"],
+  "checkoutSubmit": ["Continue", "Продолжить", "Davom etish"],
+  "checkoutNote": [
+    "No online payment is taken on the site: pay in cash or by card on delivery or at pickup.",
+    "На сайте нет онлайн-оплаты: вы платите наличными или картой при получении или на кассе.",
+    "Saytda onlayn to‘lov yo‘q: naqd pul yoki karta bilan qabul qilganda yoki kassada to‘laysiz."
   ],
-  "social": [
-    "Social channels",
-    "Социальные сети",
-    "Ijtimoiy tarmoqlar"
+  "deliveryNote": [
+    "Delivery anywhere in Urgench is {fee}, free for orders from {free}.",
+    "Доставка по всему Ургенчу {fee}, от {free} бесплатно.",
+    "Urganch bo‘ylab yetkazib berish {fee}, {free}dan boshlab bepul."
   ],
-  "pending": [
-    "Details to be confirmed",
-    "Данные уточняются",
-    "Ma’lumotlar aniqlanmoqda"
+  "deliveryTime": ["At your door in {minutes} minutes", "Привезём за {minutes} минут", "{minutes} daqiqada yetkazamiz"],
+  "deliverySeparate": ["Not included in the order total.", "В сумму заказа не входит.", "Buyurtma summasiga kirmaydi."],
+  "pickupNote": [
+    "Pick up at: {address} · {hours}",
+    "Забрать по адресу: {address} · {hours}",
+    "Olib ketish manzili: {address} · {hours}"
   ],
-  "map": [
-    "Map placeholder",
-    "Место для карты",
-    "Xarita uchun joy"
+  "errorName": ["Enter a name (at least 2 characters)", "Укажите имя (минимум 2 буквы)", "Ismni kiriting (kamida 2 ta harf)"],
+  "errorPhone": [
+    "Enter a phone number in the format +998 90 123 45 67",
+    "Введите телефон в формате +998 90 123 45 67",
+    "Telefonni +998 90 123 45 67 formatida kiriting"
   ],
-  "mapText": [
-    "Google Maps location will appear here once confirmed.",
-    "Здесь появится карта Google после подтверждения адреса.",
-    "Manzil tasdiqlangach, bu yerda Google xaritasi chiqadi."
+  "errorAddress": ["Enter the delivery address", "Укажите адрес доставки", "Yetkazib berish manzilini kiriting"],
+  "orderSuccessTitle": ["One call left", "Остался один звонок", "Bitta qo‘ng‘iroq qoldi"],
+  "orderSuccessText": [
+    "The restaurant has not seen order {number} yet. Call and read out the items below, and we will confirm the time and total.",
+    "Ресторан ещё не видит заказ {number}. Позвоните и продиктуйте состав ниже, а мы назовём время и сумму.",
+    "Restoran {number} raqamli buyurtmani hali ko‘rmadi. Qo‘ng‘iroq qilib, quyidagi tarkibni ayting — vaqt va summani aytamiz."
   ],
-  "demo": [
-    "Demo website",
-    "Демо-сайт",
-    "Demo sayt"
+  "orderCall": ["Call the restaurant", "Позвонить в ресторан", "Restoranga qo‘ng‘iroq qilish"],
+  "orderCopy": ["Copy order text", "Скопировать текст заказа", "Buyurtma matnini nusxalash"],
+  "orderCopied": ["Order text copied", "Текст заказа скопирован", "Buyurtma matni nusxalandi"],
+  "orderCopyFailed": ["Could not copy the text", "Не удалось скопировать текст", "Matnni nusxalab bo‘lmadi"],
+  "orderNew": ["Back to menu", "Вернуться в меню", "Menyuga qaytish"],
+  "orderItems": ["Items", "Состав заказа", "Buyurtma tarkibi"],
+  "orderHistory": ["My orders", "Мои заказы", "Mening buyurtmalarim"],
+  "orderHistoryNote": [
+    "Orders placed on this device are kept in this browser.",
+    "Заказы, оформленные на этом устройстве, хранятся в этом браузере.",
+    "Ushbu qurilmada berilgan buyurtmalar shu brauzerda saqlanadi."
   ],
-  "copyright": [
-    "Texas Burger. Demo website.",
-    "Texas Burger. Демо-сайт.",
-    "Texas Burger. Demo sayt."
-  ],
-  "navigation": [
-    "Navigation",
-    "Навигация",
-    "Navigatsiya"
-  ],
-  "previous": [
-    "Previous",
-    "Назад",
-    "Oldingi"
-  ],
-  "next": [
-    "Next",
-    "Далее",
-    "Keyingi"
-  ],
-  "featured": [
-    "Featured burgers",
-    "Фирменные бургеры",
-    "Mashhur burgerlar"
-  ],
-  "viewDetails": [
-    "View details",
-    "Подробнее",
-    "Batafsil"
-  ],
-  "liveMenu": [
-    "Live menu",
-    "Живое меню",
-    "Jonli menyu"
-  ],
-  "menuLanguage": [
-    "Choose a language",
-    "Выберите язык",
-    "Tilni tanlang"
-  ],
-  "menuDetails": [
-    "Details",
-    "Подробнее",
-    "Tafsilotlar"
-  ],
-  "viewCart": [
-    "View cart",
-    "Открыть корзину",
-    "Savatni ko‘rish"
-  ],
-  "set": [
-    "SET",
-    "НАБОР",
-    "TO‘PLAM"
-  ],
-  "untilTime": [
-    "Until {time}",
-    "До {time}",
-    "{time} gacha"
-  ],
-  "servedUntil": [
-    "Served daily until {time}",
-    "Подаётся ежедневно до {time}",
-    "Har kuni {time} gacha taqdim etiladi"
-  ],
-  "inCartShort": [
-    "{count} in cart",
-    "{count} в корзине",
-    "{count} savatda"
-  ],
-  "inCartOne": [
-    "{count} pc in cart",
-    "{count} шт. в корзине",
-    "{count} dona savatda"
-  ],
-  "inCartMany": [
-    "{count} pcs in cart",
-    "{count} шт. в корзине",
-    "{count} dona savatda"
-  ],
-  "decreaseQuantity": [
-    "Decrease quantity",
-    "Уменьшить количество",
-    "Miqdorni kamaytirish"
-  ],
-  "increaseQuantity": [
-    "Increase quantity",
-    "Увеличить количество",
-    "Miqdorni oshirish"
-  ],
-  "clearOrder": [
-    "Clear order",
-    "Очистить заказ",
-    "Buyurtmani tozalash"
-  ],
-  "checkoutCart": [
-    "Checkout",
-    "Оформить заказ",
-    "Buyurtma berish"
-  ],
-  "cartCleared": [
-    "Cart cleared",
-    "Корзина очищена",
-    "Savat tozalandi"
-  ],
-  "addedDish": [
-    "Added to cart: {name}",
-    "Добавлено в корзину: {name}",
-    "Savatga qo‘shildi: {name}"
-  ],
-  "share": [
-    "Share dish",
-    "Поделиться блюдом",
-    "Taomni ulashish"
-  ],
-  "linkCopied": [
-    "Link copied",
-    "Ссылка скопирована",
-    "Havola nusxalandi"
-  ],
-  "copyFailed": [
-    "Could not copy the link",
-    "Не удалось скопировать ссылку",
-    "Havolani nusxalab bo‘lmadi"
-  ],
-  "dinerStyle": [
-    "Diner style",
-    "Стиль американской закусочной",
-    "Amerika kafesi uslubi"
-  ],
-  "language": [
-    "Language",
-    "Язык",
-    "Til"
-  ],
-  "footerNavigation": [
-    "Footer navigation",
-    "Навигация в подвале",
-    "Sahifa pastidagi navigatsiya"
-  ],
-  "carousel": [
-    "Carousel",
-    "Карусель",
-    "Karusel"
-  ],
-  "altBurgersTable": [
-    "Burgers on a diner table",
-    "Бургеры на столе в закусочной",
-    "Kafedagi stol ustidagi burgerlar"
-  ],
-  "altInterior": [
-    "Warm restaurant interior",
-    "Уютный интерьер ресторана",
-    "Restoranning shinam ichki ko‘rinishi"
-  ],
-  "cartMeta": [
-    "Review the items in your Texas Burger cart.",
-    "Проверьте блюда в корзине Texas Burger.",
-    "Texas Burger savatidagi taomlarni tekshiring."
-  ],
-  "notFound": [
-    "Page not found",
-    "Страница не найдена",
-    "Sahifa topilmadi"
-  ],
-  "notFoundText": [
-    "This page could not be found.",
-    "Эта страница не найдена.",
-    "Bu sahifa topilmadi."
-  ],
-  "inCartLabel": [
-    "In cart",
-    "В корзине",
-    "Savatda"
-  ],
-  "categoryInCart": [
-    "{category}, {count} in cart",
-    "{category}, в корзине: {count}",
-    "{category}, savatda: {count}"
-  ]
+  "orderHistoryEmpty": ["You have not placed any orders yet.", "Вы ещё не оформляли заказы.", "Siz hali buyurtma bermagansiz."],
+  "orderHistoryClear": ["Clear history", "Очистить историю", "Tarixni tozalash"],
+  "orderStatusPlaced": ["Saved on this device", "Сохранён на устройстве", "Qurilmada saqlangan"]
 }
 
-export const languages = ["ru","uz","en"]
-export const languageIndex = {"en":0,"ru":1,"uz":2}
+export const languages = ["ru", "uz", "en"]
+export const languageIndex = { "en": 0, "ru": 1, "uz": 2 }

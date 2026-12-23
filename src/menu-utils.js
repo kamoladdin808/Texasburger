@@ -1,6 +1,6 @@
 import { formatMoney } from './locale'
 
-﻿// Menu availability follows the restaurant's local time.
+// Menu availability follows the restaurant's local time.
 const restaurantClock = new Intl.DateTimeFormat('en-GB', {
   timeZone: 'Asia/Tashkent', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
 })

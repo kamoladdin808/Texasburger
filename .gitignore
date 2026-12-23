@@ -1,2 +1,16 @@
 node_modules/
 dist/
+*.log
+.env*
+.DS_Store
+Thumbs.db
+
+# Only for this computer
+.claude/
+.mcp.json
+backup-*.tar.gz
+
+# Heavy scenes and test renders: blender/*.py builds them again
+blender/*.blend*
+blender/*.png
+!blender/cola-label.png

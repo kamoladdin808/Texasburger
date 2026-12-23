@@ -1,49 +1,137 @@
-# Texas Burger
+# Texas Burger — сайт бургерной в Ургенче
 
-A responsive, five-page restaurant frontend demo for Texas Burger in Urgench.
+Адаптивный сайт-визитка и онлайн-меню Texas Burger (Ургенч, ул. Пахлавана Махмуда, 42) с корзиной, оформлением заказа и картой. Интерфейс и меню переведены на русский, английский и узбекский языки.
 
-## Run locally
+## Запуск
 
-Install Node.js 20.19+ or 22.12+, then run these commands from this folder.
+Нужен Node.js 22.12 или новее. Из папки проекта:
 
     npm install
     npm run dev
 
-Open the local URL printed by Vite. To build and preview the production version, run npm run build and npm run preview.
+Vite выведет локальный адрес. Для production-сборки и предпросмотра:
 
-## Pages
+    npm run build
+    npm run preview
 
-- / Home
-- /menu Menu, with search, categories, product details and extras
-- /about Brand story and values
-- /contact Editable restaurant details and map placeholder
-- /cart Persistent cart and demo checkout
+## Страницы
 
-The cart and language choice are saved in browser local storage. The initial language is English. Russian and Uzbek are available in the language switcher. Checkout is a demo and sends no order or payment.
+- `/` — главная: плакат с блюдом и ценой, список категорий, хот-доги, комбо недели (скрывается после окончания), доставка, адрес.
+- `/menu` — 3D-плакат на весь экран, одно блюдо за раз (без WebGL2 и при отключённых анимациях вместо модели фото): 9 категорий сверху, лента остальных блюд категории снизу, листание стрелками и свайпом. Комбо недели стоит первым; здесь же добавки, конструктор «Собери свой Texas» для любой категории (`builders` в `src/data.js`), поиск и подбор по настроению и бюджету. Открытое блюдо записано в адресе страницы.
+- `/about` — 3D-история одного заказа: гриль, переворот, сборка, день с 11 до полуночи, вся компания.
+- `/contact` — 3D-сцена: телефон, часы по времени Ургенча, метка на карте; затем карта Google Maps, маршрут и Яндекс Карты.
+- `/cart` — корзина, оформление заказа и история заказов на этом устройстве.
 
-## Edit content
+Корзина, язык и история заказов хранятся в `localStorage` браузера (`texas-cart-v1`, `texas-language`, `texas-orders-v1`). Язык по умолчанию — русский.
 
-- src/data.js contains sample products, prices, availability, extras and the restaurantDetails fields.
-- src/copy.js contains the English, Russian and Uzbek interface copy.
-- src/style.css and src/studio.css contain the design tokens and responsive styles. src/experience.css contains the interactive hero styling.
-- public/images contains illustrative food and atmosphere photos. These are not photographs of the actual restaurant.
+## Меню и данные
 
-Leave contact fields empty until verified details are available. The optional mapsEmbed field accepts a Google Maps embed URL. Social fields accept full URLs. Prices, descriptions and availability are illustrative demo data.
+- `src/data.js` — реальное меню Texas Burger (42 позиции в 9 категориях: бургеры, хот-доги и лонгеры, лаваш и шаурма, сэндвичи, гарниры, закуски, вок и паста, вафли, напитки), цены в сумах, веса, теги настроения и бюджета, конструктор, дроп недели и реквизиты ресторана. Меню сверено с карточкой ресторана на Яндекс Еде (обновление от 19 декабря).
+- `src/copy.js` — интерфейсные тексты на английском, русском и узбекском.
+- Дроп недели: «Чизбургер Двойной + Фри + Кола». Цена, срок и остаток правятся в `weeklyDrop`.
+- Конструктор «Собери свой Texas» и подбор по настроению/бюджету работают поверх меню из `src/data.js`.
 
-## Deployment
+Цены, состав и наличие стоит периодически сверять с рестораном и обновлять в `src/data.js`.
 
-Deploy the contents of dist after building. Configure your host to serve index.html for routes such as /menu and /cart. A Netlify-compatible _redirects file is included. The project assumes deployment at the domain root.
+## Оформление заказа
 
-## Assets
+Checkout работает без серверной части и без онлайн-оплаты:
 
-Photography is sourced from Unsplash and is used under the Unsplash License. Original image identifiers and links are listed in ASSET-CREDITS.md. Fonts are served locally. Their font licenses are in public/fonts/licenses.
+1. В корзине нажмите «Оформить заказ» и заполните имя, телефон в формате `+998`, способ получения (доставка или самовывоз), адрес для доставки, комментарий и способ оплаты (наличными или картой курьеру/на кассе).
+2. Форма проверяет поля и создаёт номер заказа вида `TB-221226-4821`.
+3. Заказ сохраняется в истории на устройстве и показывается на последнем экране. Ресторан его сам не получает: клиент звонит по телефону `+998 88 187 86 88`, текст заказа можно скопировать.
+4. Ресторан подтверждает заказ, время и стоимость доставки по телефону. Онлайн-оплата на сайте не подключена.
 
-## Verification
+## Контакты ресторана
 
-The production build and Chrome layouts were checked. Menu filtering, product extras, quantity, cart persistence, demo checkout, mobile navigation and language switching were exercised.
+- Адрес: Ургенч, ул. Пахлавана Махмуда, 42
+- Телефон: +998 88 187 86 88
+- Часы: ежедневно 11:00–00:00
+- Instagram: [@texasburger_urgench](https://www.instagram.com/texasburger_urgench/)
+- Координаты: 41.559327, 60.619432
 
-## Motion and design
+## Структура
 
-GSAP and ScrollTrigger drive the hero entrance, image parallax, section reveals, animated category indicator and filtered product transitions. Motion is reduced when the operating system requests it. The homepage hero uses a framed burger photograph and an interactive carousel. The restaurant palette is used throughout.
+- `src/main.jsx` — роутинг, шапка, подвал, корзина.
+- `src/checkout.jsx`, `src/order-utils.js` — форма заказа, текст заказа, номер заказа и история.
+- `src/live-menu.jsx`, `src/menu.css` — страница меню; `src/menu-scene.js` — 3D-сцена: блюдо разлетается, следующее собирается; `src/menu-dishes.js` — рецепт каждого блюда; `src/food-parts.js` — модели ингредиентов; `src/menu-looks.js` — цвета плакатов; `src/fit-title.js` — подбор размера названия; `src/menu-features.jsx`, `src/menu-sheets.jsx` — конструктор, подбор, комбо, корзина.
+- `public/images/3d` — маленькие картинки 3D-блюд для ленты, корзины и поиска. Новому блюду нужны оба файла: фото `images/имя.webp` и картинка `images/3d/id.webp`, иначе `scripts/check-locales.mjs` сообщит об ошибке.
+- `src/builder-utils.js`, `src/finder-utils.js`, `src/drop-utils.js`, `src/cart-utils.js` — логика меню и корзины.
+- `src/home.jsx`, `src/home.css` — главная страница.
+- Главная — один путь бургера по прокрутке: слово и бургер, разбор по слоям, гриль, «Сколько котлет?», бургер катится по «42 в меню», «Собери свой Texas», бургер садится в блок комбо, рядом картофелина нарезается, зажаривается и складывается в коробку (`src/fries.js`); доставка: полёт бургера-НЛО от крыши ресторана до двери (`src/delivery-scene.js` — полёт и камера, `src/delivery-city.js` — город, `src/delivery.jsx`); в конце «Одного мало». Список категорий показывается только без 3D. `src/burger-stage.jsx` — сцены 1–4 и 6; `src/stage-beats.js` — моменты прокрутки и цвета; `src/use-scene.js` — загрузка и пауза 3D; `src/scene-kit.js` — свет и плакатная тень; `src/burger-scene.js` — хореография и гриль; `src/burger-pyramid.js` — финальная пирамида; `src/burger-model.js` — собирает бургер из `public/models`. Модель сделана в Blender: `blender/burger.py` строит сцену, `blender/export_web.py` после него выгружает лёгкую версию для сайта (в Blender сначала выполнить первый, потом второй). Three.js грузится отдельным файлом и только на главной.
+- `src/home-motion.js` — плавная прокрутка (Lenis) и анимации GSAP. При `prefers-reduced-motion` или без WebGL вместо сцены показывается фотоплакат.
+- `src/about.jsx`, `src/about-scene.js` — страница «О нас». `src/contact.jsx`, `src/contact-scene.js` — «Контакты». Общее для обеих: `src/story.jsx`, `src/story.css`, `src/story-beats.js` (моменты прокрутки), `src/camera-rig.js` (путь камеры), `src/grill.js`.
+- Без WebGL или при отключённых в системе анимациях вместо 3D показываются спокойные версии: `src/about.css`, `src/contact.css`. Часы работы для 3D-сцен (11:00–00:00) заданы в `src/story-beats.js`.
+- `src/site.css` — шапка, подвал, мобильная навигация, внутренние страницы; `src/style.css`, `src/site-pages.css` — базовые стили; `src/sheets.css` — окна, корзина и оформление. Правила дизайна: `DESIGN-REFERENCES.md`.
+- `public/images` — WebP-фото блюд: их видят устройства без 3D.
+- `index.html` — мета-теги, микроразметка Schema.org `Restaurant`.
 
-See DESIGN-REFERENCES.md for the supplied design references and their application. The food gallery supports scroll-driven and touch navigation.
+## Проверки
+
+    npm run check          # локализация, ESLint и тесты
+    npm run check:locales
+    npm run lint
+    npm test
+    npm run build
+
+`check:locales` проверяет переводы всех ключей интерфейса и данных, категории, реквизиты ресторана, валидность цен, настроений, бюджета, конструктора и дропа, а также наличие файлов изображений для всех позиций. `lint` запускает ESLint, `npm test` — Vitest (модули заказа, корзины, подбора, конструктора, дропа и компонентные тесты).
+
+## Деплой
+
+После `npm run build` опубликуйте содержимое `dist`. Настройте SPA-fallback на `index.html` для путей вроде `/menu` и `/cart` (в проекте есть `public/_redirects` для Netlify-совместимых хостингов). Сайт рассчитан на размещение в корне домена.
+
+## Материалы
+
+Фото блюд и ресторана взяты из карточки Texas Burger на Яндекс Картах / Яндекс Еде и из Pexels. Источники перечислены в `ASSET-CREDITS.md`. Шрифт Oswald распространяется по SIL Open Font License (`public/fonts/licenses`).
+
+## Картинки блюд из Blender
+
+`blender/dishes.py` собирает и снимает хот-дог, картофель фри, двойной и тройной чизбургер и комбо. В Blender:
+
+```python
+root = r"путь к проекту"
+load = lambda name, g: exec(compile(open(root + "/blender/" + name, encoding="utf8").read(), name, "exec"), g)
+ns = {"__name__": "burger"}; load("burger.py", ns)
+dishes = {"__name__": "dishes", "ns": ns, "FONT": root + "/public/fonts/font-13.woff2", "COLA": root + "/blender/cola-label.png"}; load("dishes.py", dishes); load("cola.py", dishes)
+dishes["render"]("combo", root + "/blender/combo.png")  # hotdog, fries, double, triple, combo
+```
+
+Готовый PNG сохраните как WebP в `public/images`. Сами сцены `.blend` в Git не хранятся: они тяжёлые, а эти скрипты строят их заново.
+
+Бутылку Coca-Cola строит `blender/cola.py`, на сайте ту же форму по тем же числам рисует `src/cola.js`. Надпись — `blender/coca-cola-logo.svg`.
+
+Тёмные кадры для страницы «О нас» (`about-hero`, `about-macro`) снимает `dishes["film"]("hero", root + "/public/images/about-hero.webp")`, сразу в WebP.
+
+## Новое блюдо в 3D-меню
+
+Добавьте блюдо в `src/data.js`, рецепт с тем же `id` в `src/menu-dishes.js` и цвет в `src/menu-looks.js`. Маленькие картинки для ленты рисует сам сайт: запустите `npm run dev`, затем `node scripts/menu-sprites.mjs` и откройте `/tools/menu-sprites.html`. Блюдо без рецепта показывается чизбургером.
+
+## Условия доставки
+
+Цена, порог бесплатной доставки и время лежат в `src/data.js` (`deliveryTerms`), район — в `src/copy.js` (`deliveryNote`). **Сейчас там заглушка**: замените её перед публикацией и поставьте `placeholder: false`.
+
+## Прелоадер
+
+Встроен в `index.html`, поэтому виден до загрузки приложения. Работает на страницах с 3D (главная, «О нас», «Контакты»). Приложение сообщает о ходе загрузки через `src/loader.js`; через 12 секунд страница открывается в любом случае. Слои бургера `public/images/loader.webp` снимает `blender/loader.py`.
+
+## Окна, корзина и конструктор
+
+- Стили всех окон, корзины и оформления лежат в `src/sheets.css`. Цвета окна задаёт `src/menu-looks.js` (`sheetLooks` и `lookOf`).
+- `src/dish-view.js` показывает живое 3D-блюдо и сам анимирует разницу: новые ингредиенты падают, убранные улетают. React-обёртка: `DishView` в `src/dish-stage.jsx`.
+- Как выглядит свой бургер, хот-дог и остальное, описано в `src/menu-dishes.js` (`own`). Новый вариант из `builders` в `src/data.js` нужно добавить и туда, иначе он не изменит 3D-модель.
+
+## Скорость и безопасность
+
+- `src/device.js` решает, что потянет устройство. Слабым (мало памяти или ядер, экономия трафика, или сайт уже тормозил) достаётся лёгкая версия: проще модели, меньше тени, без лака. Посмотреть её где угодно: добавить `?lite` к адресу.
+- `src/scene-kit.js` перед показом сцены замеряет кадр и подбирает чёткость, потом следит за скоростью. Если и самая лёгкая картинка идёт рывками, сайт до закрытия браузера показывает фото.
+- Телефоны берут текстуры из `public/models/lite` (половинный размер). После замены текстур в `public/models` их нужно уменьшить заново.
+- Каждая страница грузится отдельным файлом, остальные подтягиваются заранее после первой.
+- Firefox и Safari перерисовывают весь экран при каждом изменении `clip-path`, поэтому цветные переходы на главной сделаны через `transform`. Firefox собирает шейдеры только с остановкой, и `src/still.js` откладывает эту работу, пока страница едет.
+- Рывок появляется, когда браузер впервые рисует что-то прямо во время прокрутки. Поэтому `kit.prepare()` в `src/scene-kit.js` заранее и по частям отдаёт видеокарте шейдеры, текстуры и модели, а сцены ниже по странице собираются в фоне. Не меняйте на ходу число источников света (`visible` у лампы): это пересобирает все материалы. Гасите их через `intensity`.
+- При сборке `vite.config.js` пишет политику безопасности (CSP) в `dist/index.html` и заголовки в `dist/_headers` (Netlify, Cloudflare Pages). На другом хостинге заголовки из `_headers` нужно перенести в его настройки. Новый внешний сервис (карта, аналитика, оплата) сначала добавьте в `policy`, иначе браузер его заблокирует.
+- `npm run dev` виден только этому компьютеру. Чтобы открыть с телефона в той же сети: `npm run dev:phone`.
+- Имя, телефон и комментарий заказа не сохраняются в истории браузера.
+
+## Экраны
+
+Раскладок две, и выбирает их форма экрана: высокая (`max-width: 559px` или стороны не шире 9:10 — телефоны и планшеты стоя) и широкая (всё остальное). На той же границе перестраиваются 3D-сцены. Поправки для телефона лёжа, планшета стоя, очень узких и очень больших экранов лежат в `src/screens.css`.

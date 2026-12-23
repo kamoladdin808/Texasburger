@@ -1,0 +1,40 @@
+/* Delivery by burger saucer: night over the city, a warm strip of dusk behind the roofs */
+.delivery { position: relative; z-index: 1; height: 680svh; scroll-margin-top: -130px; background: #07151f; color: #fff; }
+.delivery-pin { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; container-type: inline-size; background: linear-gradient(#050d16, #0b2a38 24%, #7a3a22 42%, #e06a28 56%); }
+.delivery canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; opacity: 0; transition: opacity .5s; }
+.delivery.is-ready canvas { opacity: 1; }
+.delivery canvas:active { cursor: grabbing; }
+.delivery-lead { position: absolute; text-shadow: 0 1px 14px #07151f, 0 0 4px #07151f; left: var(--gutter); bottom: 34px; max-width: 15em; font-size: clamp(22px, calc(2 * var(--cqw)), 36px); line-height: 1.3; opacity: .001; will-change: opacity; transition: opacity .3s; pointer-events: none; }
+.delivery-lead.heavy { max-width: none; font-size: clamp(34px, calc(5 * var(--cqw)), 104px); line-height: 1.08; text-shadow: 0 2px 14px #07151f; }
+.delivery-lead.is-promise { color: #ffc400; font-size: clamp(44px, calc(6.6 * var(--cqw)), 136px); }
+.delivery-lead.is-active { opacity: 1; }
+.delivery-card { position: absolute; isolation: isolate; left: var(--gutter); top: 53%; width: calc(43 * var(--cqw)); translate: 0 -50%; visibility: hidden; opacity: 0; transform: translateY(40px); transition: opacity .25s, transform .25s, visibility 0s .25s; pointer-events: none; }
+.delivery-pin .delivery-card::before { content: ''; position: absolute; z-index: -1; inset: -100svh calc(-12 * var(--cqw)) -100svh calc(var(--gutter) * -1); background: linear-gradient(90deg, #07151fe6 45%, transparent); }
+.delivery-card.is-active { visibility: visible; opacity: 1; transform: none; transition: opacity .4s .08s, transform .8s cubic-bezier(.16, 1, .3, 1) .08s, visibility 0s; }
+.delivery-card a { pointer-events: auto; }
+.delivery-card h2 { font-size: clamp(44px, calc(5.9 * var(--cqw)), 118px); line-height: 1.08; text-wrap: balance; }
+.delivery-phone { display: block; width: fit-content; margin-top: 26px; color: #ffc400; font-size: min(calc(5.1 * var(--cqw)), 96px); font-weight: 500; line-height: 1.15; white-space: nowrap; transition: color .2s; }
+.delivery-phone:hover { color: #fff; }
+.delivery-card p { max-width: 24em; margin: 14px 0 30px; font-size: clamp(18px, calc(1.4 * var(--cqw)), 25px); line-height: 1.45; color: #dfe6e8; }
+.delivery :focus-visible { outline: 2px solid #fff; outline-offset: 5px; }
+.on-delivery .site-header.is-home { background: linear-gradient(#061019e6, transparent); color: #fff; }
+.delivery.is-still { height: auto; padding: 90px var(--gutter); background: linear-gradient(120deg, #07151f 45%, #7c3a1f); container-type: inline-size; }
+.is-still .delivery-card { position: static; translate: none; width: auto; }
+
+/* First screen: delivery comes before the price */
+.stage-delivery { align-self: flex-start; display: inline-flex; align-items: center; gap: 10px; margin-bottom: 16px; padding-bottom: 4px; border-bottom: 2px solid #ffc400; color: #fff; font-size: clamp(20px, 1.6vw, 28px); font-weight: 500; line-height: 1.2; pointer-events: auto; }
+.stage-delivery:hover { color: #ffc400; }
+
+@media (max-width: 559px), (max-aspect-ratio: 899/1000) {
+  .delivery { height: 580svh; }
+    .delivery-lead { bottom: calc(var(--dock) + 14px); right: var(--gutter); font-size: 22px; }
+  .delivery-lead.heavy { font-size: calc(11 * var(--cqw)); }
+  .delivery-lead.is-promise { font-size: calc(14 * var(--cqw)); }
+  .delivery-card { top: auto; bottom: calc(var(--dock) + 14px); right: var(--gutter); width: auto; translate: none; }
+  .delivery-pin .delivery-card::before { content: ''; position: absolute; z-index: -1; inset: -60px calc(var(--gutter) * -1) calc(var(--dock) * -1 - 14px); background: linear-gradient(transparent, #07151ff2 80px); }
+  .delivery-card h2 { font-size: clamp(36px, calc(11.6 * var(--cqw)), 84px); }
+  .delivery-phone { margin-top: 8px; font-size: calc(10.4 * var(--cqw)); }
+  .delivery-card p { margin: 6px 0 14px; font-size: 16px; }
+  .stage-delivery { margin-bottom: 12px; font-size: 19px; }
+}
+.stage + .delivery { margin-top: -2px; }

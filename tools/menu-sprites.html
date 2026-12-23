@@ -1,0 +1,27 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Menu pictures</title>
+<style>canvas { width: 384px; height: 256px; background: #ffc400 }</style>
+<canvas id="stage"></canvas><p id="log"></p>
+<script type="module">
+import { prepareMenuScene } from '/src/menu-scene.js'
+const canvas = document.getElementById('stage'), log = document.getElementById('log')
+const scene = (await prepareMenuScene())(canvas, { compact: false })
+scene.resize(384, 256)
+scene.run(true)
+const small = document.createElement('canvas')
+small.width = 384; small.height = 256
+const next = () => new Promise(requestAnimationFrame)
+for (const id of scene.ids) {
+  scene.still(id)
+  await next(); await next()
+  const pen = small.getContext('2d')
+  pen.clearRect(0, 0, 384, 256)
+  pen.drawImage(canvas, 0, 0, 384, 256)
+  const file = await new Promise((done) => small.toBlob(done, 'image/webp', .82))
+  await fetch('http://127.0.0.1:5199/' + id, { method: 'POST', body: new Blob([file]) }) // no type: keeps it a simple request, without a preflight
+  log.textContent = id
+}
+await fetch('http://127.0.0.1:5199/end').catch(() => {})
+log.textContent = 'done ' + scene.ids.length
+</script>
