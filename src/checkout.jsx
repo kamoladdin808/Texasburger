@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   ArrowRight, Banknote, Clock, Copy, CreditCard, MapPin, Phone, Store, Trash2, Truck
-} from 'lucide-react'
+} from './icons'
 import { findProduct, restaurantDetails } from './data'
 import { cartLineDetails, cartLinePrice, isLineAvailable } from './cart-utils'
 import { SheetTitle } from './dish-stage'

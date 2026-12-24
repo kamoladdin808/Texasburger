@@ -1,6 +1,6 @@
 ﻿import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Check, Share2, X } from 'lucide-react'
+import { ArrowRight, Check, Share2, X } from './icons'
 import gsap from 'gsap'
 import { findProduct, weeklyDrop } from './data'
 import { AnimatedMoney, useReducedMotion } from './menu-motion'

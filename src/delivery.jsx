@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight } from './icons'
 import { restaurantDetails } from './data'
 import { deliveryTexts } from './delivery-terms'
 import { beatName, deliveryBeats } from './story-beats'

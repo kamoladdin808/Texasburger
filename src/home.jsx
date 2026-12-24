@@ -1,6 +1,6 @@
 import React, { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Plus } from 'lucide-react'
+import { ArrowRight, Plus } from './icons'
 import { categories, dropProduct, findProduct, products, restaurantDetails, weeklyDrop } from './data'
 import { getDropState } from './drop-utils'
 import { formatMoney as money } from './locale'

@@ -4,7 +4,7 @@ import { loaderDone, loaderStep } from './loader'
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation, useSearchParams } from 'react-router-dom'
 import { create } from 'zustand'
 import { createJSONStorage, persist } from 'zustand/middleware'
-import { ArrowLeft, ArrowRight, Check, ChevronRight, Globe, House, Info, Instagram, LayoutGrid, MapPin, Minus, Plus, ShoppingBag, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Burger, Check, ChevronRight, Flame, Globe, House, Instagram, MapPin, Minus, Plus, ShoppingBag, X } from './icons'
 import { categories, extras, restaurantDetails, findProduct, weeklyDrop } from './data'
 import { formatMoney as money } from './locale'
 import { copy, languages, languageIndex } from './copy'
@@ -28,6 +28,7 @@ import { getDropHeadroom, getDropState } from './drop-utils'
 import { isProductAvailable, prefersReducedMotion } from './menu-utils'
 import { CheckoutSheet, OrderHistory } from './checkout'
 import { addOrder } from './order-utils'
+import { playIcons, startLiveIcons } from './live-icons'
 import { canPlayStage, isWeak } from './device'
 import { ErrorBoundary } from './error-boundary'
 
@@ -130,6 +131,13 @@ function Header({ onCart }) {
   const count = useCart((s) => s.items.reduce((n, item) => n + item.quantity, 0))
   const setLanguage = useLanguage(s => s.setLanguage)
   const [languageOpen, setLanguageOpen] = useState(false)
+  const bag = useRef(null), counted = useRef(count)
+  useEffect(() => { // the bag catches the dish when it lands
+    if (count <= counted.current) { counted.current = count; return }
+    counted.current = count
+    const landing = setTimeout(() => playIcons(bag.current), 550)
+    return () => clearTimeout(landing)
+  }, [count])
   return <>
     <header className={'site-header' + (pathname === '/' ? ' is-home' : /^\/cart\/?$/.test(pathname) ? (count ? ' is-cart' : ' is-cart is-bare') : /^\/(?:about|contact|menu)\/?$/.test(pathname) ? ' is-dark' : '')}>
       <div className="header-inner wrap">
@@ -145,7 +153,7 @@ function Header({ onCart }) {
             aria-haspopup="dialog" onClick={() => setLanguageOpen(true)}>
             <Globe size={17} aria-hidden="true" /><span>{language.toUpperCase()}</span>
           </button>
-          {showCart && <Link className="cart-link" to="/cart" aria-label={t('cart') + ', ' + count}
+          {showCart && <Link className="cart-link" to="/cart" ref={bag} aria-label={t('cart') + ', ' + count}
             onClick={onCart && (e => { e.preventDefault(); onCart() })}>
             <ShoppingBag size={20} strokeWidth={1.8} /><span className="cart-label">{t('cart')}</span><b key={count} className="cart-count">{count}</b>
           </Link>}
@@ -156,7 +164,7 @@ function Header({ onCart }) {
       onClose={() => setLanguageOpen(false)} onSelect={lang => { setLanguage(lang); setLanguageOpen(false) }} />}
   </>
 }
-const navIcons = { home: House, menu: LayoutGrid, about: Info, contact: MapPin }
+const navIcons = { home: House, menu: Burger, about: Flame, contact: MapPin }
 function BottomNav() {
   const { t } = useText()
   const { pathname } = useLocation()
@@ -427,4 +435,5 @@ function App() {
     </div> : <div className="toast" role="status"><Check size={18} />{t('added')}<Link to="/cart">{t('cart')} <ChevronRight size={15} /></Link></div>)}
   </>
 }
+startLiveIcons()
 createRoot(document.getElementById('root')).render(<BrowserRouter><App /></BrowserRouter>)

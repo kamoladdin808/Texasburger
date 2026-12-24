@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, RotateCcw, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, RotateCcw, Search } from './icons'
 import { budgets, builders, dropProduct, findProduct, moods, products, weeklyDrop } from './data'
 import {
   builderPrice, builderSelection, builderSummary, defaultBuilderConfig, toggleBuilderOption

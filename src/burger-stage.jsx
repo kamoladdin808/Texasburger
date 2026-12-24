@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight, Plus } from 'lucide-react'
+import { ArrowDown, ArrowRight, Plus } from './icons'
 import { products } from './data'
 import { formatMoney as money } from './locale'
 import { isProductAvailable } from './menu-utils'

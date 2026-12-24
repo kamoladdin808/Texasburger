@@ -1,0 +1,81 @@
+/* Living icons: still until live-icons.js puts data-live on one of them. Only transform and opacity move. */
+.ico { flex: none; }
+.ico * { transform-box: fill-box; transform-origin: center; }
+.ico:not(.ico-right, .ico-left, .ico-down) { overflow: visible; } /* arrows fly out of their box and come back */
+.i-smoke, .i-ring, .i-fry, .i-wind { opacity: 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ico[data-live] :is(.i-go, .i-turn, .i-bar, .i-smoke, .i-roof, .i-bun, .i-leaf, .i-base, .i-fire, .i-tongue, .i-hop, .i-ring, .i-fry, .i-sack, .i-meridian, .i-lens, .i-flash, .i-look, .i-node, .i-back, .i-wave, .i-ringing, .i-sheet, .i-minute, .i-hour, .i-wind, .i-cab, .i-awning, .i-note, .i-coin, .i-lid) { animation: .8s cubic-bezier(.4, 0, .2, 1) both; }
+  .ico[data-live] .i-draw, .ico-check .i-draw { animation: i-draw .45s ease-out both; }
+  .ico[data-live] .i-late { animation-delay: .1s; }
+  .ico[data-live] .i-later { animation-delay: .2s; }
+
+  .ico-right[data-live] .i-go { animation-name: i-right; animation-duration: .55s; }
+  .ico-left[data-live] .i-go { animation-name: i-left; animation-duration: .55s; }
+  .ico-down[data-live] .i-go { animation-name: i-down; animation-duration: .55s; }
+  .ico[data-live] .i-turn { animation-name: i-turn; animation-duration: .5s; }
+  .ico[data-live] .i-bar { animation-name: i-bar; animation-duration: .4s; }
+
+  .ico[data-live] .i-smoke { animation-name: i-smoke; animation-duration: .95s; }
+  .ico[data-live] .i-roof { animation-name: i-roof; }
+  .ico[data-live] .i-bun { animation-name: i-bun; }
+  .ico[data-live] .i-leaf { animation-name: i-leaf; }
+  .ico[data-live] .i-base { animation-name: i-base; }
+  .ico[data-live] .i-fire { transform-origin: 50% 100%; animation-name: i-fire; }
+  .ico[data-live] .i-tongue { transform-origin: 50% 100%; animation-name: i-tongue; }
+  .ico[data-live] .i-hop { transform-origin: 50% 100%; animation-name: i-hop; }
+  .ico[data-live] .i-ring { animation-name: i-ring; }
+  .ico[data-live] .i-fry { transform-origin: 50% 100%; animation-name: i-fry; animation-duration: .7s; }
+  .ico[data-live] .i-sack { transform-origin: 50% 100%; animation-name: i-sack; }
+  .ico[data-live] .i-meridian { animation-name: i-meridian; animation-duration: .9s; animation-timing-function: linear; }
+  .ico[data-live] .i-lens { animation-name: i-lens; }
+  .ico[data-live] .i-flash { animation-name: i-flash; }
+  .ico[data-live] .i-look { animation-name: i-look; }
+  .ico[data-live] .i-node { animation-name: i-node; animation-duration: .5s; }
+  .ico[data-live] .i-back { animation-name: i-back; animation-duration: .6s; }
+  .ico[data-live] .i-wave { animation-name: i-wave; animation-duration: .7s; }
+  .ico[data-live] .i-ringing { animation-name: i-ringing; }
+  .ico[data-live] .i-sheet { animation-name: i-sheet; animation-duration: .5s; }
+  .ico[data-live] .i-minute { transform-origin: 50% 100%; animation-name: i-hand; }
+  .ico[data-live] .i-hour { transform-origin: 0 50%; animation-name: i-hour; }
+  .ico[data-live] .i-wind { animation-name: i-wind; }
+  .ico[data-live] .i-cab { animation-name: i-cab; }
+  .ico[data-live] .i-awning { transform-origin: 50% 0; animation-name: i-awning; }
+  .ico[data-live] .i-note { animation-name: i-note; }
+  .ico[data-live] .i-coin { animation-name: i-node; }
+  .ico[data-live] .i-lid { transform-origin: 100% 100%; animation-name: i-lid; }
+}
+
+@keyframes i-draw { from { stroke-dasharray: 1; stroke-dashoffset: 1; } to { stroke-dasharray: 1; stroke-dashoffset: 0; } }
+@keyframes i-right { 45% { transform: translateX(22px); } 45.01% { transform: translateX(-22px); } }
+@keyframes i-left { 45% { transform: translateX(-22px); } 45.01% { transform: translateX(22px); } }
+@keyframes i-down { 45% { transform: translateY(22px); } 45.01% { transform: translateY(-22px); } }
+@keyframes i-turn { 70% { transform: rotate(105deg); } to { transform: rotate(90deg); } }
+@keyframes i-bar { 50% { transform: scaleX(.35); } }
+@keyframes i-smoke { 0% { opacity: 0; transform: translateY(3px); } 40% { opacity: 1; } to { opacity: 0; transform: translateY(-3px); } }
+@keyframes i-roof { 30% { transform: translateY(-2px); } 60% { transform: translateY(.6px); } }
+@keyframes i-bun { 35% { transform: translateY(-4px) rotate(-9deg); } 70% { transform: translateY(.8px); } }
+@keyframes i-leaf { 35% { transform: translateY(-1px) scaleX(1.08); } 70% { transform: translateY(.4px); } }
+@keyframes i-base { 35% { transform: translateY(1px); } 70% { transform: scaleY(.88); } }
+@keyframes i-fire { 25% { transform: scale(.92, 1.1) skewX(-5deg); } 50% { transform: scale(1.05, .93) skewX(4deg); } 75% { transform: scale(.96, 1.06) skewX(-2deg); } }
+@keyframes i-tongue { 25% { transform: scaleY(.6); } 50% { transform: scaleY(1.3); } 75% { transform: scaleY(.8); } }
+@keyframes i-hop { 35% { transform: translateY(-5px); } 65% { transform: scale(1.1, .88); } 82% { transform: translateY(-1px); } }
+@keyframes i-ring { 0%, 55% { opacity: 0; transform: scale(.2); } 65% { opacity: 1; } to { opacity: 0; transform: scale(1.4); } }
+@keyframes i-fry { 0% { opacity: 1; transform: scaleY(0); } 45% { opacity: 1; transform: scaleY(1); } 99% { opacity: 1; transform: scaleY(0); } to { opacity: 0; transform: scaleY(0); } }
+@keyframes i-sack { 20% { transform: scale(1.07, .9); } 45% { transform: scale(.96, 1.05) rotate(-3deg); } 70% { transform: rotate(3deg); } }
+@keyframes i-meridian { 25% { transform: scaleX(0); } 50% { transform: scaleX(1); } 75% { transform: scaleX(2.2); } }
+@keyframes i-lens { 40% { transform: scale(.45); } 70% { transform: scale(1.12); } }
+@keyframes i-flash { 40% { transform: scale(1); opacity: 0; } 60% { transform: scale(2.4); opacity: 1; } }
+@keyframes i-look { 25% { transform: translate(-2px, 1px) rotate(-12deg); } 55% { transform: translate(2px, -1px) rotate(10deg); } }
+@keyframes i-node { 50% { transform: scale(1.35); } }
+@keyframes i-back { to { transform: rotate(-360deg); } }
+@keyframes i-wave { 0% { opacity: 0; transform: translate(-2px, 2px); } 50% { opacity: 1; } to { opacity: 1; transform: none; } }
+@keyframes i-ringing { 15%, 45%, 75% { transform: rotate(-9deg); } 30%, 60%, 90% { transform: rotate(9deg); } }
+@keyframes i-sheet { 45% { transform: translate(-4px, -4px); } }
+@keyframes i-hand { to { transform: rotate(360deg); } }
+@keyframes i-hour { to { transform: rotate(30deg); } }
+@keyframes i-wind { 0% { opacity: 0; transform: translateX(3px); } 40% { opacity: 1; } to { opacity: 0; transform: translateX(-3px); } }
+@keyframes i-cab { 20%, 60% { transform: translateY(-1.2px); } 40%, 80% { transform: translateY(.3px); } }
+@keyframes i-awning { 30% { transform: scaleY(1.2); } 60% { transform: scaleY(.9); } }
+@keyframes i-note { 35% { transform: translateY(-2.5px) rotate(-5deg); } 70% { transform: translateY(.5px) rotate(2deg); } }
+@keyframes i-lid { 40% { transform: translateY(-1.5px) rotate(18deg); } 70% { transform: rotate(-3deg); } }

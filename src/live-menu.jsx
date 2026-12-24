@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Minus, Plus, Search } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Minus, Plus, Search } from './icons'
 import { canPlayStage } from './device'
 import { categories, dropProduct, findProduct, products } from './data'
 import { isProductAvailable, menuMoney } from './menu-utils'
