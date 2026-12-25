@@ -170,7 +170,7 @@ export const copy = {
   "anyBudget": ["Any budget", "Любой бюджет", "Har qanday byudjet"],
   "foundCount": ["{count} dishes match", "Подходит блюд: {count}", "Mos taomlar: {count}"],
   "finderResults": ["Matched dishes", "Подходящие блюда", "Mos taomlar"],
-  "dropOfWeek": ["Drop of the week", "Комбо недели", "Hafta dropi"],
+  "dropOfWeek": ["Drop of the month", "Комбо месяца", "Oy dropi"],
   "dropEndsIn": ["Drop ends in", "До конца акции", "Drop tugashiga"],
   "dropTimeLabel": [
     "{days} d {hours} h {minutes} m {seconds} s left",
@@ -184,11 +184,11 @@ export const copy = {
   "saveAmount": ["Save {amount}", "Выгода {amount}", "Tejamkorlik {amount}"],
   "grabDrop": ["Get the drop", "Взять комбо", "Dropni olish"],
   "stockLeft": ["{left} of {total} left", "Осталось {left} из {total}", "{total} tadan {left} tasi qoldi"],
-  "dropEnded": ["This week's drop has ended", "Комбо недели закончилось", "Hafta dropi yakunlandi"],
+  "dropEnded": ["This month's drop has ended", "Комбо месяца закончилось", "Oy dropi yakunlandi"],
   "dropEndedText": [
-    "A new drop lands next week. In the meantime, the full menu is still open.",
-    "Следующее комбо появится на новой неделе. А пока всё меню в вашем распоряжении.",
-    "Keyingi drop yangi haftada chiqadi. Hozircha to‘liq menyu siz uchun ochiq."
+    "A new drop is coming soon. In the meantime, the full menu is still open.",
+    "Скоро появится новое комбо. А пока всё меню в вашем распоряжении.",
+    "Tez orada yangi drop chiqadi. Hozircha to‘liq menyu siz uchun ochiq."
   ],
   "dropSoldOut": ["Sold out", "Комбо закончилось", "Drop tugadi"],
   "dropSoldOutText": ["All portions of this drop are gone.", "Все порции разобрали.", "Bu dropning barcha porsiyalari tugadi."],

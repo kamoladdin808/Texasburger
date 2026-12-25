@@ -24,7 +24,7 @@ const sampleOrder = {
   payment: 'card',
   items: [
     { id: 'cheeseburger', name: 'Чизбургер', details: 'Дополнительный сыр, Фирменный соус', quantity: 2, price: 53000 },
-    { id: 'weekly-drop', name: 'Чизбургер Двойной + Фри + Кола', details: 'Комбо недели', quantity: 1, price: 69000 }
+    { id: 'weekly-drop', name: 'Чизбургер Двойной + Фри + Кола', details: 'Комбо месяца', quantity: 1, price: 69000 }
   ],
   total: 175000
 }
@@ -69,7 +69,7 @@ describe('order helpers', () => {
     expect(message).toContain('Оплата: Картой')
     expect(message).toContain('Комментарий: Позвонить у подъезда')
     expect(message).toContain('• 2 × Чизбургер (Дополнительный сыр, Фирменный соус) — 106 000 сум')
-    expect(message).toContain('• 1 × Чизбургер Двойной + Фри + Кола (Комбо недели) — 69 000 сум')
+    expect(message).toContain('• 1 × Чизбургер Двойной + Фри + Кола (Комбо месяца) — 69 000 сум')
     expect(message).toContain('Итого: 175 000 сум')
 
     expect(telUrl()).toBe('tel:+998881878688')

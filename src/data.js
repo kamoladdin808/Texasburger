@@ -601,7 +601,7 @@ export const builders = [
 ]
 export const findBuilder = (id) => builders.find((item) => item.id === id)
 
-// Drop of the week: Double Cheeseburger + French Fries + a glass bottle of Coca-Cola.
+// Drop of the month: Double Cheeseburger + French Fries + a glass bottle of Coca-Cola.
 // The cola is not on the menu yet, so its price is not part of the regular price below.
 // Regular price 62,000 + 22,000 = 84,000 UZS, drop price 69,000 UZS (save 15,000 UZS, ~18%).
 export const weeklyDrop = {
@@ -637,9 +637,9 @@ export const dropProduct = {
   objectPosition: '50% 55%',
   name: ['Double Cheeseburger + Fries + Coke', 'Чизбургер Двойной + Фри + Кола', 'Qo‘sh chizburger + Fri + Kola'],
   desc: [
-    'A double cheeseburger with two beef patties and melted cheese, a portion of golden French fries and a bottle of cold Coca-Cola — the week’s best deal.',
-    'Двойной чизбургер с двумя говяжьими котлетами и сыром, порция золотистого картофеля фри и бутылка холодной Coca-Cola — главная выгода недели.',
-    'Ikkita mol go‘shti kotleti va pishloqli qo‘sh chizburger, bir porsiya oltinrang kartoshka fri va bir shisha muzdek Coca-Cola — haftaning eng foydali taklifi.'
+    'A double cheeseburger with two beef patties and melted cheese, a portion of golden French fries and a bottle of cold Coca-Cola — the month’s best deal.',
+    'Двойной чизбургер с двумя говяжьими котлетами и сыром, порция золотистого картофеля фри и бутылка холодной Coca-Cola — главная выгода месяца.',
+    'Ikkita mol go‘shti kotleti va pishloqli qo‘sh chizburger, bir porsiya oltinrang kartoshka fri va bir shisha muzdek Coca-Cola — oyning eng foydali taklifi.'
   ],
   weight: dropSource.weight + friesSource.weight,
   price: weeklyDrop.price,

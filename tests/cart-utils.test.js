@@ -66,9 +66,9 @@ describe('cart helpers', () => {
     expect(cartLineDetails({ id: 'cheeseburger', selected: ['sauce', 'cheese'] }, t, localRu)).toEqual([
       'Дополнительный сыр', 'Фирменный соус'
     ])
-    expect(cartLineDetails({ id: weeklyDrop.id, selected: [] }, t, localRu)).toEqual(['Комбо недели'])
+    expect(cartLineDetails({ id: weeklyDrop.id, selected: [] }, t, localRu)).toEqual(['Комбо месяца'])
     expect(cartLineDetails({ id: weeklyDrop.id, selected: ['sauce'] }, t, localRu)).toEqual([
-      'Комбо недели', 'Фирменный соус'
+      'Комбо месяца', 'Фирменный соус'
     ])
 
     const selection = builderSelection({ ...defaultBuilderConfig(), toppings: ['bacon'] })
