@@ -15,16 +15,16 @@ describe('drop helpers', () => {
     expect(state.active).toBe(true)
     expect(state.ended).toBe(false)
     expect(state.soldOut).toBe(false)
-    // 2026-12-22 12:00 to 2026-12-28 23:59 in Tashkent (UTC+5).
-    expect(state.remainingMs).toBe(561540000)
-    expect(state.parts).toEqual({ days: 6, hours: 11, minutes: 59, seconds: 0 })
+    // 2026-12-22 12:00 to 2027-01-31 23:59 in Tashkent (UTC+5).
+    expect(state.remainingMs).toBe(3499140000)
+    expect(state.parts).toEqual({ days: 40, hours: 11, minutes: 59, seconds: 0 })
     expect(state.stockLeft).toBe(weeklyDrop.stockLeft)
     expect(state.stockTotal).toBe(weeklyDrop.stockTotal)
   })
 
   it('accepts ISO strings and timestamps as the current time', () => {
-    const iso = getDropState('2026-12-28T18:59:00Z') // 23:59 in Tashkent
-    const stamp = getDropState(Date.parse('2026-12-28T18:59:00Z'))
+    const iso = getDropState('2027-01-31T18:59:00Z') // 23:59 in Tashkent
+    const stamp = getDropState(Date.parse('2027-01-31T18:59:00Z'))
     expect(iso).toEqual(stamp)
     expect(iso.ended).toBe(true)
     expect(iso.active).toBe(false)
@@ -50,7 +50,7 @@ describe('drop helpers', () => {
     expect(getDropHeadroom(active, weeklyDrop.stockLeft + 5)).toBe(0)
     expect(getDropHeadroom(active, -2)).toBe(weeklyDrop.stockLeft)
 
-    const ended = getDropState(new Date('2026-12-29T00:00:00+05:00'))
+    const ended = getDropState(new Date('2027-02-01T00:00:00+05:00'))
     expect(getDropHeadroom(ended)).toBe(0)
     expect(getDropHeadroom({ active: false, stockLeft: 10 }, 0)).toBe(0)
     expect(getDropHeadroom({ active: true, stockLeft: 4 }, 1)).toBe(3)

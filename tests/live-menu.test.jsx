@@ -39,7 +39,7 @@ describe('LiveMenu', () => {
   })
 
   it('skips the combo after its deadline', () => {
-    vi.setSystemTime(new Date('2026-12-29T00:00:00+05:00'))
+    vi.setSystemTime(new Date('2027-02-01T00:00:00+05:00'))
     render(<Page {...spies()} />)
     expect(title()).toHaveTextContent(/^Чизбургер$/)
   })

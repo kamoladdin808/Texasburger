@@ -608,7 +608,7 @@ export const weeklyDrop = {
   id: 'weekly-drop',
   productId: 'double-cheeseburger',
   price: 69000,
-  endsAt: '2026-12-28T23:59:00+05:00',
+  endsAt: '2027-01-31T23:59:00+05:00',
   stockTotal: 40,
   stockLeft: 14
 }

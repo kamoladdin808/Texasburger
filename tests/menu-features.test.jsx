@@ -188,7 +188,7 @@ describe('weekly drop components', () => {
 
     const clock = container.querySelector('.drop-clock')
     expect(clock).toHaveAttribute('role', 'timer')
-    expect(clock).toHaveAttribute('aria-label', clockLabel(6, 11, 59, 0))
+    expect(clock).toHaveAttribute('aria-label', clockLabel(40, 11, 59, 0))
 
     fireEvent.click(screen.getByRole('button', { name: new RegExp(t('grabDrop')) }))
     expect(onAdd).toHaveBeenCalledWith(expect.objectContaining({ id: weeklyDrop.id, price: weeklyDrop.price }), 1, [])
@@ -203,7 +203,7 @@ describe('weekly drop components', () => {
   })
 
   it('shows the ended state after the deadline', () => {
-    vi.setSystemTime(new Date('2026-12-29T00:00:00+05:00'))
+    vi.setSystemTime(new Date('2027-02-01T00:00:00+05:00'))
     const { container } = render(<DropSheet t={t} local={local} language="ru" Modal={Modal} onClose={vi.fn()} onAdd={vi.fn()} />)
     expect(screen.getByText(t('dropEnded'))).toBeInTheDocument()
     expect(screen.getByText(t('dropEndedText'))).toBeInTheDocument()
@@ -217,7 +217,7 @@ describe('weekly drop components', () => {
     expect(onOpen).toHaveBeenCalledTimes(1)
     unmount()
 
-    vi.setSystemTime(new Date('2026-12-29T00:00:00+05:00'))
+    vi.setSystemTime(new Date('2027-02-01T00:00:00+05:00'))
     const { container } = render(<Deal t={t} language="ru" onDrop={vi.fn()} />)
     expect(container).toBeEmptyDOMElement()
   })
